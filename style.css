@@ -1,0 +1,126 @@
+﻿:root {
+  --bg: #020202;
+  --panel: #008a5a;
+  --panel-dark: #006f48;
+  --aqua: #23f6f6;
+  --blue: #1d33ff;
+  --text: #e8ffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 20%, #031a1a 0%, #000 65%);
+  color: var(--text);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.game-shell {
+  width: min(1280px, 100%);
+  display: grid;
+  grid-template-columns: 120px minmax(520px, 1fr) 160px;
+  gap: 14px;
+  align-items: center;
+}
+
+.play-area {
+  display: grid;
+  gap: 8px;
+}
+
+#game {
+  width: 100%;
+  height: auto;
+  border: 2px solid #0a0a0a;
+  background: #000;
+  image-rendering: pixelated;
+}
+
+.help-text {
+  text-align: center;
+  color: #9fd7d7;
+  font-size: 0.92rem;
+}
+
+.left-controls,
+.right-controls {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.control-button {
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--panel) 0%, var(--panel-dark) 100%);
+  color: #012a22;
+  font-size: 1.3rem;
+  font-weight: 700;
+  min-width: 76px;
+  min-height: 76px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  box-shadow: 0 6px 0 #00462e;
+}
+
+.control-button:active,
+.control-button.is-active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #00462e;
+}
+
+.jump {
+  min-height: 340px;
+  min-width: 92px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.end {
+  background: linear-gradient(180deg, #1b2cff 0%, #1020c7 100%);
+  color: #ffee4f;
+  box-shadow: 0 6px 0 #080f6b;
+}
+
+.dpad {
+  display: grid;
+  gap: 8px;
+}
+
+.dpad-row {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 920px) {
+  .game-shell {
+    grid-template-columns: 80px minmax(280px, 1fr) 120px;
+    gap: 8px;
+  }
+
+  .jump {
+    min-height: 220px;
+    min-width: 64px;
+  }
+
+  .control-button {
+    min-width: 54px;
+    min-height: 54px;
+    font-size: 1rem;
+  }
+}

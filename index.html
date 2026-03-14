@@ -1,0 +1,37 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuguri Game MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <aside class="left-controls">
+      <button id="btn-jump" class="control-button jump" data-action="jump" aria-label="Jump">JUMP</button>
+    </aside>
+
+    <section class="play-area">
+      <canvas id="game" width="960" height="640" aria-label="Nuguri Game Canvas"></canvas>
+      <div class="help-text">
+        Arrow keys or on-screen controls, Space to jump, Enter to start or restart
+      </div>
+    </section>
+
+    <aside class="right-controls">
+      <button id="btn-end" class="control-button end">END</button>
+      <div class="dpad">
+        <button class="control-button" data-action="up" aria-label="Up">U</button>
+        <div class="dpad-row">
+          <button class="control-button" data-action="left" aria-label="Left">L</button>
+          <button class="control-button" data-action="right" aria-label="Right">R</button>
+        </div>
+        <button class="control-button" data-action="down" aria-label="Down">D</button>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
